@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2gt4a4bkksnq"]
+
+[ext_resource type="PackedScene" uid="uid://dw435lgnoxdu6" path="res://Scenes/Player/player.tscn" id="1_hsmol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gstlc"]
+size = Vector2(549.5, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsmol"]
+size = Vector2(195, 20)
+
+[node name="World" type="Node2D"]
+
+[node name="Level" type="Node" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Level"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D"]
+position = Vector2(306.25, 358.5)
+shape = SubResource("RectangleShape2D_gstlc")
+debug_color = Color(1.347661e-06, 0.6016372, 0.69246423, 0.41960785)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Level"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D2"]
+position = Vector2(856, 359)
+shape = SubResource("RectangleShape2D_gstlc")
+debug_color = Color(1.347661e-06, 0.6016372, 0.69246423, 0.41960785)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Level"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D3"]
+position = Vector2(569, 234)
+shape = SubResource("RectangleShape2D_hsmol")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Level/StaticBody2D3"]
+position = Vector2(783, 142)
+shape = SubResource("RectangleShape2D_hsmol")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Level/StaticBody2D3"]
+position = Vector2(1021, 86)
+shape = SubResource("RectangleShape2D_hsmol")
+
+[node name="Player" parent="." instance=ExtResource("1_hsmol")]
+position = Vector2(165, 272)

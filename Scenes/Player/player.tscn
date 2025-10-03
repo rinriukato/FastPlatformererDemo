@@ -1,0 +1,94 @@
+[gd_scene load_steps=9 format=3 uid="uid://dw435lgnoxdu6"]
+
+[ext_resource type="Script" uid="uid://ceqjx5j32d876" path="res://Scripts/Player/player.gd" id="1_a3d8c"]
+[ext_resource type="Texture2D" uid="uid://dyhqxmtqu12np" path="res://Assets/Sprites/Player/nek00_000.png" id="1_uvnfx"]
+[ext_resource type="Script" uid="uid://fo5p7vhub6ns" path="res://Scripts/Player/StateMachine/state_machine.gd" id="3_xpcdj"]
+[ext_resource type="Script" uid="uid://bjy5vjqsbfm6m" path="res://Scripts/Player/StateMachine/States/idle.gd" id="4_mtuoh"]
+[ext_resource type="Script" uid="uid://dwhfg75pc2il2" path="res://Scripts/Player/StateMachine/States/walking.gd" id="5_htcer"]
+[ext_resource type="Script" uid="uid://ddwqflcoe7yrx" path="res://Scripts/Player/StateMachine/States/jumping.gd" id="6_dd0ac"]
+[ext_resource type="Script" uid="uid://b2xq5a2cle0pg" path="res://Scripts/Player/StateMachine/States/falling.gd" id="7_0u5uq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a3d8c"]
+radius = 8.0
+height = 42.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_a3d8c")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_uvnfx")
+offset = Vector2(0, -70)
+
+[node name="StandingCollisionShape" type="CollisionShape2D" parent="."]
+position = Vector2(4, 3)
+shape = SubResource("CapsuleShape2D_a3d8c")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_xpcdj")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_mtuoh")
+
+[node name="Walking" type="Node" parent="StateMachine"]
+script = ExtResource("5_htcer")
+
+[node name="Jumping" type="Node" parent="StateMachine"]
+script = ExtResource("6_dd0ac")
+
+[node name="Falling" type="Node" parent="StateMachine"]
+script = ExtResource("7_0u5uq")
+
+[node name="GraceTimers" type="Node" parent="."]
+
+[node name="JumpBuffer" type="Timer" parent="GraceTimers"]
+
+[node name="CoyoteTime" type="Timer" parent="GraceTimers"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DebugHUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/DebugHUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DebugHUD/HBoxContainer"]
+layout_mode = 2
+
+[node name="StateLabel" type="Label" parent="UI/DebugHUD/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "State -"
+
+[node name="XVelocityLabel" type="Label" parent="UI/DebugHUD/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Velocity X - "
+
+[node name="YVelocityLabel" type="Label" parent="UI/DebugHUD/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Velocity Y - "
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI/DebugHUD/HBoxContainer"]
+layout_mode = 2
+
+[node name="StateValueLabel" type="Label" parent="UI/DebugHUD/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "Idle"
+
+[node name="XVelocityValueLabel" type="Label" parent="UI/DebugHUD/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "0.0"
+
+[node name="YVelocityValueLabel" type="Label" parent="UI/DebugHUD/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "0.0"
+
+[connection signal="timeout" from="GraceTimers/JumpBuffer" to="." method="_on_jump_buffer_timeout"]
+[connection signal="timeout" from="GraceTimers/CoyoteTime" to="." method="_on_coyote_time_timeout"]
